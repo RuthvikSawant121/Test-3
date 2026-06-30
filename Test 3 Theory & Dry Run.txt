@@ -1,0 +1,83 @@
+SECTION A: 
+1) Difference between Memoization and Tabulation in Dynamic Programming
+i) Memoization starts with the main problem and recursively breaks it down into subproblems. While Tabulation Starts with the 
+smallest subproblems and iteratively builds up to the main problem.
+
+ii) Memoization solves subproblems only when needed (lazy evaluation). While Tabulation solves all subproblems systematically, 
+regardless of whether they are needed.
+
+iii) Memoization uses a hash map or an array, filled on demand while Tabulation uses an array or table, filled sequentially 
+from start to finish.
+
+Example: Memoization:  Calculating the nth Fibonacci number by calling fib(n) recursively.
+         Tabulation:   Calculating the nth Fibonacci number by creating an array of size n + 1. 
+
+2) Greedy Strategy.
+Imagine you are a cashier making change for a customer who is owed ₹65. You want to give back the minimum number of coins/notes. 
+Using a greedy approach, you always pick the largest denomination possible that doesn't exceed the remaining amount:
+You pick a ₹50 note (₹15 remaining).
+You pick a ₹10 coin (₹5 remaining).
+You pick a ₹5 coin (₹0 remaining).
+Result: 3 items. For standard currency systems, this greedy approach works perfectly.
+
+But it doesn't always give the optimal solution because it never looks ahead or reconsiders previous choices.
+Example: Suppose a system has coins of ₹1, ₹3, and ₹4, and you need to make ₹6 change.
+It picks ₹4 first, leaving ₹2. It then picks two ₹1 coins. 
+Total: 3 coins (4, 1, 1).
+Optimal would be picking two ₹3 coins. Total: 2 coins (3, 3).
+Greedy fails here because picking the largest coin initially forces a worse outcome down the line.
+
+3) Backtracking and Simple Recursion
+Backtracking is an technique for solving problems recursively by trying to build a solution incrementally, one piece at a time.
+It evaluates the current path, and if it realizes the current path violates the problem's constraints and cannot possibly lead to 
+a valid solution, it abandons it and return to the previous step to try a different path.
+
+Simple Recursion explores all possible paths and function calls to the base case unconditionally. It evaluates everything.
+
+4) DFS and BFS
+i) Data Structure Used: DFS - stack ; BFS - Queue
+ii) Order of Traversal: DFS - Deep-dive ; BFS - Level-order
+
+SECTION B: 
+1) 0/1 Knapsack
+Items : (2,3), (3,4), (4,5), (5,6) & Capacity = 5
+DP Table:
+Item / Capacity  0    1    2    3    4    5
+0                0    0    0    0    0    0
+1                0    0    3    3    3    3
+2                0    0    3    4    4    7
+3                0    0    3    4    5    7
+4                0    0    3    4    5    7
+
+Max value: 7 in capacity of 5
+
+2) Long Common Subsequence
+String X = "ABCBDAB" (length m = 7) & String Y = "BDCABA" (length n = 6)
+DP Table:
+          phi(0)    B(1)    D(2)    C(3)     A(4)     B(5)     A(6)
+phi(0)    0	        0	    0	    0	     0	      0	       0
+A (1)	  0 	    0	    0	    0	     1	      1    	   1
+B (2)	  0	        1	    1	    1	     1	      2	       2
+C (3)	  0	        1	    1	    2	     2	      2	       2
+B (4)	  0         1	    1	    2	     2	      3	       3
+D (5)	  0	        1	    2	    2	     2	      3	       3
+A (6)	  0	        1	    2	    2	     3	      3	       4
+B (7)	  0	        1	    2	    2	     3	      4	       4
+
+LCS Length: length of the LCS is 4.
+Final LCS String: BCBA
+
+3) Activity Selection Problem
+Activities (start, finish): (1,4), (3,5), (0,6), (5,7), (3,8), (5,9), (6,10), (8,11)
+Steps:
+1)Select (1,4). Finish time = 4.
+2) Check (3,5): Start(3) < Finish(4). Skip.
+3) Check (0,6): Start(0) < Finish(4). Skip
+4) Check (5,7): Start(5) >= Finish(4). Select. New Finish time = 7.
+5) Check (3,8): Start(3) < Finish(7). Skip.
+6) Check (5,9): Start(5) < Finish(7). Skip.
+7) Check (6,10): Start(6) < Finish(7). Skip.
+8) Check (8,11): Start(8) >= Finish(7). Select. New Finish time = 11.
+
+Final Answer: Maximum number of non-overlapping activities: 3
+Selected activities: (1,4), (5,7), and (8,11)
